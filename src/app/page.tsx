@@ -32,7 +32,7 @@ export default function Home() {
       <div className={styles.container}>
         <header className={styles.header}>
           <a className={styles.brand} href="#top"><span className={styles.brandMark}>p.</span><span>pixel<span className={styles.brandAccent}>palette</span></span></a>
-          <span className={styles.headerNote}>A little color inspiration, from your images.</span>
+          <span className={styles.headerNote}>Color inspiration, from your images.</span>
         </header>
 
         <section className={styles.hero} id="top">
@@ -55,6 +55,10 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <footer className={styles.footer}>
+          <span>Your image stays on your device.</span>
+          <span>© {new Date().getFullYear()} Pixel Palette Picker</span>
+        </footer>
       </div>
     </div>
   );
