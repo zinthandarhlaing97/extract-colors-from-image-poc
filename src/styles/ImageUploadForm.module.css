@@ -1,52 +1,14 @@
-.form {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  border: 2px dashed var(--primary-color);
-  border-radius: 10px;
-  gap: 1rem;
-  background-color: var(--background-color);
-}
-
-.inputFile {
-  display: none;
-}
-
-.icon {
-  color: var(--primary-color);
-}
-
-.form h3 {
-  font-weight: 500;
-  color: var(--primary-color);
-  text-align: center;
-}
-
-.form p {
-  font-size: 12;
-  font-weight: 400;
-  color: var(--primary-color);
-  text-align: center;
-  padding: 0 8px;
-}
-
-.button {
-  background-color: var(--primary-color);
-  color: var(--secondary-color);
-  padding: 0.75rem 2rem;
-  border-radius: 5px;
-  cursor: pointer;
-  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.35);
-}
-
-@media screen and (max-width: 768px) {
-  .form h3 {
-    font-size: 1rem;
-  }
-  .icon {
-    width: 64px;
-    height: 64px;
-  }
-}
+.form { flex: 1; min-height: 340px; border: 1px dashed #c8cec5; border-radius: 13px; background: #fafbf9; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 15px; text-align: center; transition: border-color .2s, background .2s; padding: 24px; }
+.dragging { border-color: var(--primary-color); background: #f0f5ef; }
+.inputFile { display: none; }
+.icon { color: var(--primary-color); background: #edf2eb; border-radius: 17px; padding: 12px; box-sizing: content-box; }
+.copy h3 { font: 700 17px Manrope, sans-serif; margin: 0 0 7px; }
+.copy p { color: var(--muted); font-size: 12px; margin: 0; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 19px; border: 0; border-radius: 8px; background: var(--primary-color); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; transition: transform .18s, background .18s; }
+.button:hover { background: #304737; transform: translateY(-1px); }
+.button:disabled { opacity: .7; cursor: progress; }
+.hint { color: #a2a69f; font-size: 10px; }
+.error { color: #b43f3f; font-size: 12px; margin: 0; }
+.spinner { width: 13px; height: 13px; border: 2px solid #ffffff66; border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) { .form { min-height: 285px; } }

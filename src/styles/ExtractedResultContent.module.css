@@ -1,20 +1,3 @@
-.grid {
-  flex: 3 2;
-  display: flex;
-  gap: 1rem;
-}
-
-.griditem {
-  display: flex;
-}
-
-@media screen and (max-width: 768px) {
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .griditem {
-    min-height: 300px;
-  }
-}
+.grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 14px; min-height: 340px; min-width: 0; width: 100%; }
+.griditem { min-width: 0; display: flex; }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr; gap: 12px; min-height: 0; } .griditem:first-child { min-height: 0; } .griditem:last-child { min-height: 0; } }

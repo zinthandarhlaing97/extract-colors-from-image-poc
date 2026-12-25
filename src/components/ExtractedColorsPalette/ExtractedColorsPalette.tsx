@@ -2,7 +2,7 @@ import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import { selectColor } from "@/store/application/application.slice";
 import { getTextColor } from "@/utils/app.utils";
 import { FinalColor } from "extract-colors/lib/types/Color";
-import { CopySimple } from "phosphor-react";
+import { CopySimple, DownloadSimple, Check } from "phosphor-react";
 import { Dispatch, SetStateAction, useState } from "react";
 import styles from "../../styles/ExtractedColorsPalette.module.css";
 import Snackbar from "../Snackbar";
@@ -15,6 +15,22 @@ const ExtractedColorsPalette = () => {
   const { colors, selectedColor } = useAppSelector(
     (state) => state.application
   );
+  const [copied, setCopied] = useState(false);
+
+  const copyAll = async () => {
+    await navigator.clipboard.writeText(colors.map((color) => color.hex.toUpperCase()).join("\n"));
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
+
+  const downloadCss = () => {
+    const css = `:root {\n${colors.map((color, index) => `  --palette-${index + 1}: ${color.hex.toUpperCase()};`).join("\n")}\n}\n`;
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([css], { type: "text/css" }));
+    link.download = "pixel-palette.css";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
 
   const copyToClipboard = (
     color: FinalColor,
@@ -34,10 +50,13 @@ const ExtractedColorsPalette = () => {
   return (
     <>
       <div className={styles.card}>
+        {colors.length > 0 && <div className={styles.toolbar}><span>Dominant tones</span><div><button type="button" onClick={copyAll}><Check size={15} /> {copied ? "Copied" : "Copy all"}</button><button type="button" onClick={downloadCss}><DownloadSimple size={15} /> Export CSS</button></div></div>}
         <div className={styles.buttonList}>
           {colors.map((color, index) => (
             <button
-              key={index}
+              key={color.hex}
+              type="button"
+              aria-label={`Copy ${color.hex.toUpperCase()}`}
               className={styles.button}
               style={{
                 backgroundColor: color.hex,

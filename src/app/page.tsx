@@ -11,16 +11,10 @@ import styles from "../styles/page.module.css";
 
 export default function Home() {
   const dispatch = useAppDispatch();
-  const { imagePreviewUrl } = useAppSelector((state) => state.application);
-
-  useEffect(() => {
-    if (!imagePreviewUrl) {
-      generateSampleColors();
-    }
-  }, []);
+  const { imagePreviewUrl, colors } = useAppSelector((state) => state.application);
 
   const generateSampleColors = () => {
-    var src = "sample.jpg";
+    const src = "sample.jpg";
 
     extractColors(src)
       .then((data: FinalColor[]) => {
@@ -29,19 +23,34 @@ export default function Home() {
       .catch(console.error);
   };
 
+  useEffect(() => {
+    if (!imagePreviewUrl) generateSampleColors();
+  }, [imagePreviewUrl]);
+
   return (
     <div className={styles.main}>
       <div className={styles.container}>
-        <h1>Pixel Palette Picker</h1>
+        <header className={styles.header}>
+          <a className={styles.brand} href="#top"><span className={styles.brandMark}>p.</span><span>pixel<span className={styles.brandAccent}>palette</span></span></a>
+          <span className={styles.headerNote}>A little color inspiration, from your images.</span>
+        </header>
+
+        <section className={styles.hero} id="top">
+          <div className={styles.eyebrow}><span /> COLOR EXPLORATION TOOL</div>
+          <h1>Find the colors<br/><em>hiding</em> in your images.</h1>
+          <p>Upload a photo and get a ready-to-use palette in seconds.</p>
+        </section>
 
         <div className={styles.grid}>
           <div className={styles.griditem}>
             <div className={styles.card}>
+              <div className={styles.cardLabel}><span>01</span> SOURCE IMAGE</div>
               <ImageUploadForm />
             </div>
           </div>
           <div className={styles.griditem}>
             <div className={styles.card}>
+              <div className={styles.cardLabel}><span>02</span> YOUR PALETTE {colors.length > 0 && <b>{colors.length} COLORS</b>}</div>
               <ExtractedResultContent />
             </div>
           </div>
