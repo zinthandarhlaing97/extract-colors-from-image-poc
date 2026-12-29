@@ -2,9 +2,11 @@
 
 import ExtractedResultContent from "@/components/ExtractedResultContent";
 import ImageUploadForm from "@/components/ImageUploadForm";
+import PaletteExamples from "@/components/PaletteExamples";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import { uploadImage } from "@/store/application/application.slice";
-import { extractColors } from "extract-colors";
+import { extractPalette } from "@/utils/extractPalette";
+import { getSeason } from "@/utils/season";
 import { FinalColor } from "extract-colors/lib/types/Color";
 import { useEffect } from "react";
 import styles from "../styles/page.module.css";
@@ -14,9 +16,9 @@ export default function Home() {
   const { imagePreviewUrl, colors } = useAppSelector((state) => state.application);
 
   const generateSampleColors = () => {
-    const src = "sample.jpg";
+    const src = `/samples/${getSeason(new Date())}.svg`;
 
-    extractColors(src)
+    extractPalette(src)
       .then((data: FinalColor[]) => {
         dispatch(uploadImage({ url: src, colors: data }));
       })
@@ -55,6 +57,12 @@ export default function Home() {
             </div>
           </div>
         </div>
+        {colors.length > 0 && (
+          <section className={`${styles.card} ${styles.examples}`} aria-label="See it in use">
+            <div className={styles.cardLabel}><span>03</span> SEE IT IN USE</div>
+            <PaletteExamples />
+          </section>
+        )}
         <footer className={styles.footer}>
           <span>Your image stays on your device.</span>
           <span>© {new Date().getFullYear()} Pixel Palette Picker</span>

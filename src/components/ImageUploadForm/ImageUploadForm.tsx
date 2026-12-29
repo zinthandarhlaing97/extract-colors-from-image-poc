@@ -2,8 +2,7 @@
 
 import { useAppDispatch, useAppSelector } from "@/hooks/redux";
 import { uploadImage } from "@/store/application/application.slice";
-import { extractColors } from "extract-colors";
-import { FinalColor } from "extract-colors/lib/types/Color";
+import { extractPalette } from "@/utils/extractPalette";
 import { Image as ImageIcon, ArrowsClockwise } from "phosphor-react";
 import { ChangeEvent, DragEvent, useRef, useState } from "react";
 import styles from "../../styles/ImageUploadForm.module.css";
@@ -25,7 +24,7 @@ const ImageUploadForm = () => {
     setError(""); setBusy(true);
     const url = URL.createObjectURL(file);
     try {
-      const colors = await extractColors(url) as FinalColor[];
+      const colors = await extractPalette(url);
       dispatch(uploadImage({ url, colors }));
     } catch {
       URL.revokeObjectURL(url);
