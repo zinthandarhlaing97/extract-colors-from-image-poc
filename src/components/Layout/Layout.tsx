@@ -1,5 +1,6 @@
 import styles from "../../styles/Layout.module.css";
 import ChristmasWishPopup from "../ChristmasWishPopup";
+import NewYearPopup from "../NewYearPopup";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -7,6 +8,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <div className={styles.content}>
         {children}
         <ChristmasWishPopup />
+        <NewYearPopup />
       </div>
     </div>
   );

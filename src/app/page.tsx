@@ -8,12 +8,16 @@ import { uploadImage } from "@/store/application/application.slice";
 import { extractPalette } from "@/utils/extractPalette";
 import { getSeason } from "@/utils/season";
 import { FinalColor } from "extract-colors/lib/types/Color";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import styles from "../styles/page.module.css";
 
 export default function Home() {
   const dispatch = useAppDispatch();
   const { imagePreviewUrl, colors } = useAppSelector((state) => state.application);
+  // Set in the browser: the page is built ahead of time, so a year rendered there goes stale.
+  const [year, setYear] = useState<number>();
+
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   const generateSampleColors = () => {
     const src = `/samples/${getSeason(new Date())}.svg`;
@@ -65,7 +69,7 @@ export default function Home() {
         )}
         <footer className={styles.footer}>
           <span>Your image stays on your device.</span>
-          <span>© {new Date().getFullYear()} Pixel Palette Picker</span>
+          <span>© {year} Pixel Palette Picker</span>
         </footer>
       </div>
     </div>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "../styles/ChristmasWishPopup.module.css";
+import { isNewYearPreview, onNewYearCountdown } from "../utils/newYear";
 
 const ChristmasWishPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,12 +16,15 @@ const ChristmasWishPopup = () => {
 
   useEffect(() => {
     const now = new Date();
-    if (now.getMonth() !== 11) return;
+    if (now.getMonth() !== 11 || isNewYearPreview()) return;
 
     const storageKey = `pixel-palette-christmas-wish-${now.getFullYear()}`;
     if (window.localStorage.getItem(storageKey) !== "dismissed") {
       setIsOpen(true);
     }
+
+    // Make way for the New Year countdown if the page is still open at midnight.
+    return onNewYearCountdown(() => setIsOpen(false));
   }, []);
 
   useEffect(() => {

@@ -1,0 +1,62 @@
+.backdrop { position: fixed; z-index: 1001; inset: 0; display: grid; place-items: center; padding: 22px; background: rgba(18, 25, 21, .62); backdrop-filter: blur(5px); animation: fadeIn .2s ease-out; }
+.dialog { position: relative; display: grid; grid-template-columns: .95fr 1.05fr; width: min(800px, 100%); max-height: min(680px, calc(100dvh - 44px)); overflow: hidden auto; border: 1px solid rgba(255,255,255,.65); border-radius: 22px; outline: none; background: #faf8f1; box-shadow: 0 28px 90px rgba(0,0,0,.3); animation: arrive .28s ease-out; }
+.close { position: absolute; z-index: 10; top: 13px; right: 13px; width: 36px; height: 36px; border: 1px solid rgba(45, 54, 45, .12); border-radius: 50%; background: rgba(250,248,241,.92); color: #34473a; font-size: 25px; line-height: 1; cursor: pointer; }
+.close:hover { background: white; }
+
+.panel { position: relative; display: grid; place-items: center; min-height: 430px; overflow: hidden; background: #e3e8dc; }
+.card { display: flex; flex-direction: column; padding: 7px 7px 0; border-radius: 10px; background: #fff; box-shadow: 0 8px 22px rgba(40, 53, 43, .16); }
+.card b { flex: 1; display: grid; place-items: center; border-radius: 5px; font-family: Manrope, sans-serif; font-weight: 700; line-height: 1; }
+.card small { padding: 8px 3px 9px; color: #5f665c; font-size: 10px; font-weight: 600; letter-spacing: .5px; }
+.deck { position: relative; width: 190px; height: 244px; }
+.deck .card { position: absolute; inset: 0; transition: transform .45s cubic-bezier(.3,.7,.3,1), opacity .4s ease-in; }
+.deck b { font-size: 116px; letter-spacing: -4px; }
+.stacked { transform: translateY(calc(var(--depth) * 5px)) rotate(calc(var(--depth) * 3.5deg)); }
+.dealt { opacity: 0; transform: translate(-190px, -30px) rotate(-22deg); }
+.year { position: relative; display: grid; grid-template-columns: repeat(2, 128px); gap: 14px; }
+.year .card { height: 162px; animation: deal .5s cubic-bezier(.2,.9,.3,1.15) backwards; }
+.year b { font-size: 76px; letter-spacing: -2px; }
+.digit:nth-child(1), .digit:nth-child(4) { transform: rotate(-2.5deg); }
+.digit:nth-child(2), .digit:nth-child(3) { transform: rotate(2deg); }
+.confetti { position: absolute; inset: 0; }
+.paper { width: 7px; height: 10px; border-radius: 2px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; }
+.strip { width: 4px; height: 14px; border-radius: 2px; }
+.confetti i { position: absolute; top: -18px; animation: fall 4s linear infinite backwards; }
+
+.message { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 58px 44px 42px; }
+.eyebrow { color: #65765b; font-size: 10px; font-weight: 700; letter-spacing: 1.8px; }
+.eyebrow span { padding: 0 5px; color: #b99557; }
+.message h2 { margin: 21px 0 13px; color: #28352b; font: 700 clamp(32px, 3.2vw, 38px)/1.16 Manrope, sans-serif; letter-spacing: -1.5px; }
+.message h2 em { color: #687b5f; font-style: normal; }
+.message p { max-width: 300px; margin: 0; color: #6b7065; font-size: 14px; line-height: 1.7; }
+.number { color: #28352b; font-variant-numeric: tabular-nums; }
+.dismiss { margin-top: 26px; padding: 12px 17px; border: 0; border-radius: 8px; background: #405b49; color: white; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .18s, transform .18s; }
+.dismiss:hover { background: #304737; transform: translateY(-1px); }
+.signature { margin-top: 15px; color: #7f8275; font-size: 11px; }
+.close:focus-visible, .dismiss:focus-visible { outline: 3px solid #cba968; outline-offset: 3px; }
+
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes deal { from { opacity: 0; transform: translateY(26px) rotate(9deg); } }
+@keyframes fall { to { transform: translate(var(--drift), 470px) rotate(var(--spin)); } }
+
+@media (max-width: 620px) {
+  .backdrop { padding: 16px; }
+  .dialog { grid-template-columns: 1fr; width: min(440px, 100%); max-height: calc(100dvh - 32px); border-radius: 17px; }
+  .panel { min-height: 0; height: clamp(190px, 32vh, 270px); }
+  .deck { width: 122px; height: 156px; }
+  .deck b { font-size: 74px; }
+  .year { grid-template-columns: repeat(4, minmax(0, 72px)); gap: 7px; margin-top: 34px; padding: 0 14px; }
+  .year .card { height: 106px; padding: 5px 5px 0; }
+  .year b { font-size: 42px; }
+  .card small { padding: 6px 1px 7px; font-size: 9px; letter-spacing: 0; }
+  .message { min-height: 296px; padding: 27px 25px 26px; }
+  .message h2 { margin: 13px 0 8px; font-size: 30px; }
+  .message p { font-size: 13px; }
+  .dismiss { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .dialog, .year .card { animation: none; }
+  .deck .card { transition: none; }
+  .confetti { display: none; }
+}
